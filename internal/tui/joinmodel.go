@@ -40,8 +40,9 @@ func (jm *JoinModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (jm *JoinModel) View() string {
 	if jm.app.width < 2*paneWidth && jm.bothOnScreen() {
-		return joinTallThin.Height(jm.app.height - 1). // - 1 for status bar
-								Render(lipgloss.JoinVertical(jm.pos, jm.secondary.View(), jm.main.View()))
+		h := jm.app.height - 1 // - 1 for status bar
+		return joinTallThin.Height(h).PaddingBottom(max(0, (h-heightCutoff)/2)).
+			Render(lipgloss.JoinVertical(jm.pos, jm.secondary.View(), jm.main.View()))
 	} else if jm.app.width < 2*paneWidth {
 		return jm.main.View()
 	}

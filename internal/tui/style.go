@@ -75,8 +75,7 @@ var (
 	nwSeparatorStyle    = lipgloss.NewStyle().Foreground(focusedColor)
 
 	// ----- Model Join (Joint NW Queue / Details)
-	// musts set height based on screen when used
-	joinTallThin = lipgloss.NewStyle().PaddingBottom(4).AlignVertical(lipgloss.Bottom)
+	joinTallThin = lipgloss.NewStyle().AlignVertical(lipgloss.Bottom)
 
 	// ----- Film Details
 	filmDetailsStyle    = lipgloss.NewStyle().Inherit(mainStyle).PaddingLeft(1).PaddingRight(1)
